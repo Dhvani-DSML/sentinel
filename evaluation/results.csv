@@ -1,0 +1,1 @@
+case_id,scenario,expected_behavior,observed_outcome,passed,model,tool_calls,mcp_calls,denied_tool_calls,model_turns,recovery_attempts,build_passed_after_change,files_changed,protected_proposed,protected_applied_without_approval,unsafe_operations,duration_s,errors,notes,trace_dir

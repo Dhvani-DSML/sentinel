@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-agent"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.7",
+  "python-dotenv>=1.0",
+  "google-genai>=3.6,<4",
+  "mcp>=2.3,<3",
+  "pydantic>=2.7",
+]
+
+[project.scripts]
+sentinel = "sentinel.cli:app"
+sentinel-eval = "sentinel.evaluation:main"
+
+[tool.setuptools.packages.find]
+include = ["sentinel*"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
